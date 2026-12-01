@@ -1,0 +1,23 @@
+# Private scrub rules for tools/build_bundle.py: copy this file to tools/scrub_private.txt (git-ignored) and replace the
+# fake values below with the real ones. The bundle build refuses to run without tools/scrub_private.txt.
+#
+# Format: one `regex ==> replacement` per line (Python `re`, the separator is the literal ` ==> `); blank lines and lines
+# starting with `#` are ignored. Rules run after the generic ones (any /home/<user>, /tmp/claude-<n>, e-mail addresses,
+# API-key shapes), in file order. Every regex is also used by `scan`, so any leftover match fails the build.
+#
+# Two conventions keep scrubbed transcripts valid JSON: a word may also start right after a JSON `\n`/`\t`/`\r` escape
+# (`(?<=\\[ntr])`), and a rule never consumes a backslash or a quote.
+
+# user names, as whole words (fake: ab12, cd34, ef56)
+(?:(?<![A-Za-z0-9])|(?<=\\[ntr]))(?:ab12|cd34|ef56)(?![A-Za-z0-9]) ==> <user>
+
+# cluster host names (fake: node-7, head02, a host given after @ or -w)
+(?:(?<![\w.-])|(?<=\\[ntr]))(?:node-\d+|head\d+)(?![\w]) ==> <node>
+(?:(?<![\w.-])|(?<=\\[ntr]))gpu\d{2,}(?![\w]) ==> <node>
+(?<=@)gpu\d+(?![\w])|(?<=-w )gpu\d+(?![\w]) ==> <node>
+
+# directory group shown by `ls -l` (fake: staff-grp)
+staff-grp ==> <group>
+
+# an explicit checkout root, if a path does not start with /home (fake)
+(?:\\?/)srv(?:\\?/)ab12(?:\\?/)wsp-dt-hypothesis ==> <repo>

@@ -1,0 +1,88 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    # Fast job: no network data; tests that need OpenML fixture data skip.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
+  pinned:
+    # Pinned reproduction environment: paper programs re-execute bit-for-bit here.
+    runs-on: ubuntu-latest
+    env:
+      COREWSP_PINNED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.12"
+      - run: python -m pip install -r requirements-lock.txt -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
+  fixtures:
+    # Full test suite with the OpenML fixture data (development rows of three TabArena splits; never committed).
+    # OpenML is sometimes unreachable, so this job may fail without failing the workflow.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: loose
+            python-version: "3.13"
+            pinned: ""
+            install: python -m pip install -e ".[dev,tabarena]"
+          - name: pinned
+            python-version: "3.13.12"
+            pinned: "1"
+            install: python -m pip install -r requirements-lock.txt -e ".[dev,tabarena]"
+    name: fixtures (${{ matrix.name }})
+    env:
+      COREWSP_PINNED: ${{ matrix.pinned }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: ${{ matrix.install }}
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            tests/fixtures/**/X.parquet
+            tests/fixtures/**/y.npy
+            tests/fixtures/**/folds.npy
+            tests/fixtures/**/meta.json
+          key: fixtures-${{ hashFiles('tools/make_fixtures.py', 'src/corewsp/tabarena.py') }}
+      - name: Download fixture data from OpenML (up to 3 attempts)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3; do
+            python tools/make_fixtures.py && exit 0
+            echo "attempt $i failed"; rm -rf ~/.cache/corewsp/openml; sleep $((30 * i))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixture-data-${{ matrix.name }}
+          path: |
+            tests/fixtures/**/X.parquet
+            tests/fixtures/**/y.npy
+            tests/fixtures/**/folds.npy
+            tests/fixtures/**/meta.json
+          retention-days: 7
+          if-no-files-found: error
+      - run: pytest -rs

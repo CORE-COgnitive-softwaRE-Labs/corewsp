@@ -1,0 +1,30 @@
+{
+ "round": 3,
+ "task": "blood-transfusion-service-center_split4",
+ "arm": "mlp",
+ "cv_auc": 0.750309877955759,
+ "pooled_auc": 0.7466497125165856,
+ "fold_auc": [
+  0.78125,
+  0.7453399122807017,
+  0.7214912280701754,
+  0.7754934210526315,
+  0.727974828375286
+ ],
+ "cv_seconds": 0.00489584356546402,
+ "network": {
+  "input_width": 9,
+  "hidden_widths": [
+   19
+  ],
+  "depth": 2,
+  "params": 210,
+  "nonzero": 106,
+  "pre_values": 55
+ },
+ "build_seconds": 0.00040971674025058746,
+ "flags": [],
+ "ok": true,
+ "hypothesis": "Donor type split: established donors (F>=3) respond to the raw habit rate log(F/T) (sharp step near one donation per 6 months), new/occasional donors (F<=2) form one level; per recency half, standardised against recency-group rates. Replaces the smoothed attendance A that blurred the step.",
+ "wall_seconds": 0.033288052305579185
+}

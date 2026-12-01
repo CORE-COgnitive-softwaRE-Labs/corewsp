@@ -1,0 +1,30 @@
+{
+ "round": 2,
+ "task": "churn_split4",
+ "arm": "mlp",
+ "cv_auc": 0.9267693756411562,
+ "pooled_auc": 0.9097471665472306,
+ "fold_auc": [
+  0.9105263157894737,
+  0.9574468085106383,
+  0.8723404255319149,
+  0.9414893617021277,
+  0.9520439666716263
+ ],
+ "cv_seconds": 0.014961715787649155,
+ "network": {
+  "input_width": 9,
+  "hidden_widths": [
+   3
+  ],
+  "depth": 2,
+  "params": 34,
+  "nonzero": 19,
+  "pre_values": 34
+ },
+ "build_seconds": 0.0007905364036560059,
+ "flags": [],
+ "ok": true,
+ "hypothesis": "Same four rules as round 01 compressed into one hidden layer of 3 units (single-column steps moved into num clip/shift/scale preprocessing; R1 OR R2 as relu(2*ip + s1 + s2 - 2); total-charge rules as gated unbounded ramps). The decision regions are unchanged, so cv_auc should equal round 01 (~0.9268) within 0.001 at 19 instead of 55 nonzero weights.",
+ "wall_seconds": 0.042074043303728104
+}

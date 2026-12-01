@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use CoreWSP or its paper bundle, please cite the paper below."
+title: "CoreWSP: weight-space programming of tabular predictors by LLM agents"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp"
+keywords:
+  - tabular-learning
+  - weight-space programming
+  - LLM agents
+  - interpretable neural networks
+authors:
+  - given-names: Janis
+    family-names: Zenkner
+    affiliation: "CORE Lab, TU Clausthal"
+  - given-names: Christian
+    family-names: Bartelt
+    affiliation: "CORE Lab, TU Clausthal"
+  - given-names: Markus
+    family-names: Herre
+    affiliation: "CORE Lab, TU Clausthal"
+  - given-names: Mihail
+    family-names: Birsan
+    affiliation: "CORE Lab, TU Clausthal"
+preferred-citation:
+  type: article
+  title: "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs"
+  year: 2026
+  # TODO: add the arXiv URL and identifier once the preprint is posted
+  url: "https://arxiv.org/abs/TODO"
+  journal: "arXiv preprint"
+  authors:
+    - given-names: Janis
+      family-names: Zenkner
+      affiliation: "CORE Lab, TU Clausthal"
+    - given-names: Christian
+      family-names: Bartelt
+      affiliation: "CORE Lab, TU Clausthal"
+    - given-names: Markus
+      family-names: Herre
+      affiliation: "CORE Lab, TU Clausthal"
+    - given-names: Mihail
+      family-names: Birsan
+      affiliation: "CORE Lab, TU Clausthal"

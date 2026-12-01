@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corewsp"
+version = "1.0.0"
+description = "CoreWSP: LLM agents write ReLU network weights for tabular data (weight-space programming)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.11",
+  "pyarrow>=15",
+]
+
+[project.optional-dependencies]
+tabarena = ["openml>=0.15"]
+paper = ["matplotlib>=3.8", "zstandard>=0.22"]   # reproduce figure 1; fetch (.tar.zst)
+dev = ["pytest", "ruff==0.17.6"]
+maintainer = ["zstandard>=0.22"]   # tools/build_bundle.py: the .tar.zst archive
+
+[project.scripts]
+corewsp = "corewsp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+corewsp = ["docs/*.md", "templates/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+# paper programs under tests/fixtures are kept byte-for-byte as the agents wrote them
+extend-exclude = ["tests/fixtures"]

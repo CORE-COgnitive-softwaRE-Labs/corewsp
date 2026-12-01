@@ -1,0 +1,30 @@
+{
+ "round": 1,
+ "task": "credit-g_split4",
+ "arm": "mlp",
+ "cv_auc": 0.7711130176161062,
+ "pooled_auc": 0.7699785867237687,
+ "fold_auc": [
+  0.8297872340425532,
+  0.7276595744680852,
+  0.7553763440860215,
+  0.7760752688172043,
+  0.7666666666666667
+ ],
+ "cv_seconds": 0.047653429210186005,
+ "network": {
+  "input_width": 43,
+  "hidden_widths": [
+   1
+  ],
+  "depth": 2,
+  "params": 46,
+  "nonzero": 46,
+  "pre_values": 90
+ },
+ "build_seconds": 0.0049280766397714615,
+ "flags": [],
+ "ok": true,
+ "hypothesis": "Zero-shot: an additive smoothed weight-of-evidence (naive Bayes) accumulator over all 20 columns (categorical levels and quantile/level bins of numeric columns, 10 pseudo-rows smoothing) ranks credit risk well, since credit-g is known to be dominated by additive main effects.",
+ "wall_seconds": 0.08244289644062519
+}

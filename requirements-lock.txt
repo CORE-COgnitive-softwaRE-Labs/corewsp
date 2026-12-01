@@ -1,0 +1,7 @@
+# Pinned reproduction environment (Python 3.13.12). Paper programs re-execute bit-for-bit here.
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+pyarrow==26.0.1
+pytest
+ruff

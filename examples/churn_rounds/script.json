@@ -1,0 +1,15 @@
+{
+ "task": "churn_split4",
+ "source": "paper run churn_split4 (arm mlp, Claude Opus 5.5 xhigh), rounds 1-2 and lock",
+ "rounds": [
+  {
+   "program": "round_01.py",
+   "hypothesis": "Zero-shot: churn is the OR of four conjunctions (intl plan & intl minutes > ~13.05; intl plan & intl calls <= 2; no voice-mail plan & total charge > ~74.04; >= 4 service calls & total charge < ~56.7), each 100% churn on dev rows; the remaining ~2.4% churn looks like label noise. A 12-4-1 ReLU net (ramps across the train-set class gaps, relu(a+b-1) conjunctions, log-odds output) should reach cv_auc ~0.92-0.93."
+  },
+  {
+   "program": "round_02.py",
+   "hypothesis": "Same four rules as round 01 compressed into one hidden layer of 3 units (single-column steps moved into num clip/shift/scale preprocessing; R1 OR R2 as relu(2*ip + s1 + s2 - 2); total-charge rules as gated unbounded ramps). The decision regions are unchanged, so cv_auc should equal round 01 (~0.9268) within 0.001 at 19 instead of 55 nonzero weights."
+  }
+ ],
+ "lock": "Rounds 01 and 02 implement the same four 100%-precision churn rules and reach the same cv_auc 0.92677; out-of-fold, every row above the rest-score is a churner except one held-out boundary row inside a training gap. The 69 remaining churners (2.35% of the rest rows) show no distributional signal (Mann-Whitney p >= 0.15 on every feature, state chi2 p = 0.68), so the rest is label noise and no reasoned edit remains. Round 02 is the compact 9-3-1 version (19 nonzero weights)."
+}

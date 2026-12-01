@@ -1,0 +1,15 @@
+The reproduction bundle and agent transcripts of CoreWSP (everything under the
+bundle and transcript directories, excluding source code, which is under the
+MIT license in LICENSE) are licensed under the Creative Commons Attribution 4.0
+International license (CC-BY-4.0).
+
+Copyright (c) 2026 Janis Zenkner, Christian Bartelt, Markus Herre, Mihail Birsan
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt the material for any purpose, even
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+The bundle contains no test rows of the underlying datasets. Dataset rows
+(TabArena) are downloaded from OpenML and remain under their original licenses.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" width="520" height="170" role="img" aria-label="CoreWSP">
+<title>CoreWSP</title><style>.wm{fill:#231f20}.tg{fill:#59636e}@media (prefers-color-scheme: dark){.wm{fill:#e6edf3}.tg{fill:#9198a1}}</style>
+<g transform="translate(8,4) scale(1.0) rotate(-8 60 90)">
+<path d="M60,8 C75,8 82,20 85,40 C88,62 110,82 110,110 C110,138 88,154 60,154 C32,154 10,138 10,110 C10,82 32,62 35,40 C38,20 45,8 60,8 Z" fill="#01bc2b" stroke="#231f20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M60,8 C75,8 82,20 85,40 C88,62 110,82 110,110 C110,138 88,154 60,154 C32,154 10,138 10,110 C10,82 32,62 35,40 C38,20 45,8 60,8 Z" fill="#c8f200" transform="translate(60,86) scale(0.8) translate(-60,-84)"/>
+<line x1="52" y1="44" x2="33" y2="96" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+<line x1="52" y1="44" x2="60" y2="80" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+<line x1="68" y1="44" x2="60" y2="80" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+<line x1="68" y1="44" x2="87" y2="96" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+<line x1="33" y1="96" x2="60" y2="114" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+<line x1="60" y1="80" x2="60" y2="114" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+<line x1="87" y1="96" x2="60" y2="114" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+<circle cx="52" cy="44" r="5.5" fill="#231f20"/>
+<circle cx="68" cy="44" r="5.5" fill="#231f20"/>
+<circle cx="33" cy="96" r="5.5" fill="#231f20"/>
+<circle cx="60" cy="80" r="5.5" fill="#231f20"/>
+<circle cx="87" cy="96" r="5.5" fill="#231f20"/>
+<circle cx="60" cy="114" r="20" fill="#4c3006" stroke="#231f20" stroke-width="4"/>
+</g>
+<text x="140" y="100" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="72" font-weight="800" letter-spacing="-1.5"><tspan class="wm">Core</tspan><tspan fill="#01bc2b">WSP</tspan></text>
+<text x="143" y="134" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="500" letter-spacing="0.4" class="tg">weight-space programming</text>
+</svg>

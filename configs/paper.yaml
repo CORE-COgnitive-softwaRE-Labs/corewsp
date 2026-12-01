@@ -1,0 +1,45 @@
+# The paper's 120 runs: 30 TabArena-v0.1 binary tasks x splits 0, 1, 3, 4 (split = 3 * repeat + fold).
+# Split 0 was run as arm `mlp_xhigh`, splits 1, 3, 4 as arm `mlp` (same agent setup: claude-opus-5-5, effort xhigh).
+# Task key: `<dataset>` for split 0, `<dataset>_split<N>` otherwise. Read by tools/build_bundle.py (a YAML subset).
+name: corewsp-paper-v1
+model: claude-opus-5-5
+effort: xhigh
+max_rounds: 20
+delta: 0.001
+splits: [0, 1, 3, 4]
+arm_per_split:
+  0: mlp_xhigh
+  1: mlp
+  3: mlp
+  4: mlp
+tasks:
+  - Amazon_employee_access
+  - APSFailure
+  - bank-marketing
+  - Bank_Customer_Churn
+  - Bioresponse
+  - blood-transfusion-service-center
+  - churn
+  - coil2000_insurance_policies
+  - credit-g
+  - credit_card_clients_default
+  - customer_satisfaction_in_airline
+  - diabetes
+  - Diabetes130US
+  - E-CommereShippingData
+  - Fitness_Club
+  - GiveMeSomeCredit
+  - hazelnut-spread-contaminant-detection
+  - heloc
+  - HR_Analytics_Job_Change_of_Data_Scientists
+  - in_vehicle_coupon_recommendation
+  - Is-this-a-good-customer
+  - kddcup09_appetency
+  - Marketing_Campaign
+  - NATICUSdroid
+  - online_shoppers_intention
+  - polish_companies_bankruptcy
+  - qsar-biodeg
+  - seismic-bumps
+  - taiwanese_bankruptcy_prediction
+  - jm1

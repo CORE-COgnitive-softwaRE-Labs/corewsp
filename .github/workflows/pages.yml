@@ -1,0 +1,80 @@
+name: Pages
+# Builds the transcript viewer and run index from the release bundle and publishes it. Manual only.
+# GitHub Pages sites are public even for a private repository, so this workflow refuses to run while the repository
+# is private: the bundle (transcripts, notes) must not become public by accident.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag that carries the bundle asset
+        default: v1.0.0
+        required: true
+      asset:
+        description: Bundle archive name in that release
+        default: corewsp-paper-v1.tar.zst
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  check-public:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Refuse to publish from a private repository
+        env:
+          IS_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          if [ "$IS_PRIVATE" != "false" ]; then
+            echo "::error::Repository is private (or its visibility is unknown). GitHub Pages would publish the transcripts publicly. Make the repository public deliberately first, then re-run."
+            exit 1
+          fi
+  build:
+    needs: check-public
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Download the release bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          ASSET: ${{ inputs.asset }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/bundle"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/bundle" \
+            --pattern "$ASSET" --pattern "$ASSET.sha256"
+          cd "$RUNNER_TEMP/bundle"
+          if [ -f "$ASSET.sha256" ]; then   # the .sha256 file names the maintainer's path; compare the hash only
+            test "$(cut -d' ' -f1 "$ASSET.sha256")" = "$(sha256sum "$ASSET" | cut -d' ' -f1)"
+          fi
+          tar --zstd -xf "$ASSET"
+          ls
+      - run: python -m pip install -e .
+      - name: Build the site
+        env:
+          RUNNER_TEMP_DIR: ${{ runner.temp }}
+        run: |
+          bundle="$(find "$RUNNER_TEMP_DIR/bundle" -maxdepth 1 -mindepth 1 -type d | head -n 1)"
+          python site/build.py "$bundle" -o site/_build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/_build
+  deploy:
+    needs: [check-public, build]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
