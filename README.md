@@ -11,7 +11,7 @@
 
 **An LLM agent writes every weight of a small ReLU network for your table.<br>No training, no LLM at inference.**
 
-[![Paper](https://img.shields.io/badge/paper-arXiv%20(coming%20soon)-b31b1b.svg)](#citation)
+[![Paper](https://img.shields.io/badge/arXiv-2612.01168-b31b1b.svg)](https://arxiv.org/abs/2612.01168)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Python ≥ 3.11](https://img.shields.io/badge/python-%E2%89%A5%203.11-3776ab.svg)](pyproject.toml)
@@ -183,8 +183,9 @@ Coding agents working on this repository: see [AGENTS.md](AGENTS.md). The `corew
 @article{zenkner2026corewsp,
   title   = {Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by {LLMs}},
   author  = {Zenkner, Janis and Bartelt, Christian and Herre, Markus and Birsan, Mihail},
-  journal = {arXiv preprint arXiv:TODO},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.01168},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.01168}
 }
 ```
 

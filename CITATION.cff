@@ -27,9 +27,8 @@ preferred-citation:
   type: article
   title: "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs"
   year: 2026
-  # TODO: add the arXiv URL and identifier once the preprint is posted
-  url: "https://arxiv.org/abs/TODO"
-  journal: "arXiv preprint"
+  url: "https://arxiv.org/abs/2612.01168"
+  journal: "arXiv preprint arXiv:2612.01168"
   authors:
     - given-names: Janis
       family-names: Zenkner
